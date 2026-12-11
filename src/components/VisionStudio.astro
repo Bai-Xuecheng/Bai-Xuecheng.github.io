@@ -1,0 +1,77 @@
+---
+import Bilingual from './Bilingual.astro';
+import { tracks, TOTAL_STEPS } from '../data/home.js';
+const items = n => Array.from({length:n}, (_,i)=>i);
+const initialStep = `01 / ${TOTAL_STEPS}`;
+---
+<section class="vision-studio paths-vit-studio" id="top" aria-labelledby="studio-title">
+  <div class="studio-intro">
+    <div>
+      <p class="eyeline"><span><Bilingual en="Xuecheng Bai" zh="白雪城" /></span><i></i><span><Bilingual en="COMPUTER VISION" zh="计算机视觉" /></span></p>
+      <h1 id="studio-title"><span data-lang="en">Seeing <em>more.</em></span><span data-lang="zh">视觉<em>所见。</em></span></h1>
+    </div>
+    <div class="studio-intro-copy">
+      <p><Bilingual en="From pixels to perception — exploring how machines see, preserve details, and make sense of the visual world." zh="从像素到感知——探索机器如何看见世界、保留细节并理解视觉信息。" /></p>
+      <div class="studio-controls">
+        <button class="control primary" id="play-demo" type="button"><span aria-hidden="true" id="play-icon">Ⅱ</span><span id="play-label">Pause</span></button>
+        <button class="control" id="resample-demo" type="button"><span aria-hidden="true">↻</span><Bilingual en="Resample" zh="重新采样" /></button>
+      </div>
+
+    </div>
+  </div>
+  <div class="studio-grid paths-vit-grid">
+    <svg class="studio-flow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      {tracks.map((track,index)=><g class={`flow-route ${track.color}`} data-route={index}><path class="text-token-link"/><path class="feature-link route-line"/><path class="feature-pulse route-pulse"/></g>)}
+    </svg>
+    <div class="track-grid" aria-label="Independent visual research paths">
+      {tracks.map((track, index) => (
+        <article class={`track-card ${track.color}`} data-track={index}>
+          <button class="track-select" type="button" data-select={index} aria-pressed={index===0?'true':'false'}><span class="track-id"><i></i> <Bilingual en={`Path ${track.id}`} zh={`路径 ${track.id}`} /></span><span class="track-step" data-step-label>{initialStep}</span></button>
+          <div class="track-title"><h2><Bilingual en={track.title} zh={track.zh} /></h2></div>
+          <p class="track-description"><Bilingual en={track.copy} zh={track.copyZh} /></p>
+          <div class="feature-panel path-feature-panel">
+            <div class="path-token-visual" data-token-view={index}>
+              <div class="path-token-heading"><span><Bilingual en="PATCH TOKENS" zh="图像块 Token" /></span><span>CLS</span></div>
+              <div class="path-token-row">
+                <div class="path-patch-grid" aria-label={`Path ${track.id} patch tokens`}>
+                  {items(16).map((patch)=><button class="path-patch" data-path-token={patch+1} type="button" aria-label={`Path ${track.id}, patch ${patch+1}`} aria-pressed="false">{items(4).map(()=> <i aria-hidden="true"></i>)}</button>)}
+                </div>
+                <button class="path-cls" data-path-token="0" type="button" aria-label={`Path ${track.id}, CLS token`} aria-pressed="false"><span class="path-cls-bars" aria-hidden="true">{items(4).map(()=> <i></i>)}</span><span>CLS</span></button>
+              </div>
+              <div class="path-token-foot"><span>4×4 + 1</span><span data-token-readout>Q: P01</span></div>
+            </div>
+            <div class="feature-data">
+              <span class="feature-stage" data-stage={index}>{track.stage[0]}</span>
+              <span class="stage-pips" aria-hidden="true">{track.stage.map(()=> <i></i>)}</span>
+              <span class="feature-kind path-head-label" data-feature-head>H1 · E<sub>pos</sub></span>
+            </div>
+            <span class="feature-port" aria-hidden="true"></span>
+          </div>
+        </article>
+      ))}
+    </div>
+    <aside class="signal-panel attention-atlas" aria-label="Illustrative independent attention matrices from synthetic data">
+      <div class="atlas-heading"><div><span class="atlas-kicker">ViT / 17×17</span><h2><Bilingual en="Attention atlas" zh="注意力图谱" /></h2></div><span class="atlas-geometry" aria-hidden="true">{items(9).map(()=> <i></i>)}</span></div>
+      <div class="atlas-grid">
+        {tracks.map((track,index)=><article class={`atlas-card ${track.color}`} data-atlas={index}>
+          <button class="atlas-select" type="button" data-select={index} aria-pressed={index===0?'true':'false'}><span class="atlas-letter">{track.id}</span><span class="atlas-name"><Bilingual en={track.title} zh={track.zh} /></span><span class="atlas-head-tag" data-atlas-head>H1</span></button>
+          <div class="atlas-axis" aria-hidden="true"><span>CLS</span><span>K →</span><span>P16</span></div>
+          <div class="atlas-matrix-wrap"><span class="atlas-y-label" aria-hidden="true">Q</span><div class="atlas-matrix" aria-label={`Path ${track.id} attention matrix, select a query row`}>
+            {items(17).map(row=><button class="atlas-row" data-atlas-query={row} type="button" aria-label={`Path ${track.id}, query ${row===0?'CLS':`P${String(row).padStart(2,'0')}`}`} aria-pressed="false">{items(17).map(column=><i data-atlas-cell={row*17+column} class={row===0||column===0?'cls-axis-cell':''} aria-hidden="true"></i>)}</button>)}
+          </div></div>
+          <div class="atlas-readout"><span data-signal-query>Q: P01</span><span data-signal-key>P01 · 0.0%</span></div>
+          <div class="atlas-cls-line"><span>CLS</span><span class="atlas-cls-meter" aria-hidden="true"><i data-atlas-cls></i></span><span data-atlas-cls-value>0.0%</span></div>
+        </article>)}
+      </div>
+      <div class="atlas-legend"><span><Bilingual en="Relative attention" zh="相对注意力强度" /></span><span><Bilingual en="Low" zh="低" /></span><span class="atlas-legend-scale" aria-hidden="true">{items(5).map(i=><i style={`--level:${15+i*20}%`}></i>)}</span><span><Bilingual en="High" zh="高" /></span></div>
+      <div class="path-attention-control"><span class="head-caption"><Bilingual en="ATTENTION HEAD" zh="注意力头" /></span><div class="path-heads" role="group" aria-label="Select attention head for the selected path">{items(4).map(i=><button type="button" class="path-head" data-head={i} aria-pressed={i===0?'true':'false'}>H{i+1}</button>)}</div></div>
+      <div class="signal-footer"><span id="inspection-label">Path A · {initialStep}</span><div><button type="button" class="step-button" data-step="-1" aria-label="Previous step">←</button><button type="button" class="step-button" data-step="1" aria-label="Next step">→</button></div></div>
+    </aside>
+  </div>
+  <div class="diagnostics">
+    <div class="diagnostics-heading"><h2><Bilingual en="Token focus" zh="特征关注" /></h2><span id="studio-status" role="status">{initialStep}</span></div>
+    <div class="diagnostic-grid">
+      {tracks.map((track,index)=><button type="button" class={`diagnostic-card ${track.color}`} data-select={index} aria-pressed={index===0?'true':'false'}><div><strong>{track.id}</strong><b><Bilingual en={track.title} zh={track.zh} /></b><small data-diagnostic>1/{TOTAL_STEPS}</small></div>{track.criteria.map((criterion,i)=><p><span aria-hidden="true">◦</span><Bilingual en={criterion} zh={track.criteriaZh[i]} /></p>)}</button>)}
+    </div>
+  </div>
+</section>

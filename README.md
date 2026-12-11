@@ -123,3 +123,21 @@ If you later want to use a custom domain, configure the domain's DNS records wit
 - Content-first layout with no stock imagery or decorative animation.
 - Responsive navigation and publication/project layouts.
 - Centralized content in `src/data/site.js` so academic updates do not require editing page templates.
+
+## Interactive homepage
+
+The homepage is now an editorial, bilingual research profile (`src/pages/index.astro`).
+The original detail routes remain available. `src/data/site.js` contains the
+bibliographic records and primary profile content; `src/data/home.js` contains
+localized presentation copy and the four independent visual research paths.
+
+- `VisionStudio.astro` presents four independent 32-step research paths with ViT-inspired patch-token and normalized-attention visualizations. Users can inspect patch/CLS tokens, change attention heads, and step through each path independently. It is synthetic visualization, not a claim about the actual paper architecture or benchmark measurements.
+- English/Chinese and daily/neon themes are browser-local
+  preferences. Reduced-motion settings are respected. The homepage requires no
+  backend, API key, or analytics service.
+- GitHub star counts are fetched from the unauthenticated public GitHub API when
+  project cards enter the viewport; ordinary repository links remain visible if
+  the API is unavailable.
+
+Run `npm run dev` to edit and preview the homepage, or `npm run build` followed
+by `npm run preview` to verify the static site before GitHub Pages deployment.

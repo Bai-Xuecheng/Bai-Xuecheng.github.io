@@ -1,0 +1,46 @@
+---
+import '../styles/home.css';
+import '../styles/path-vit.css';
+import Bilingual from '../components/Bilingual.astro';
+import { profile } from '../data/site.js';
+const nav = [
+  ['about','About','关于'], ['research','Research','研究'], ['experience','Experience','经历'], ['publications','Publications','论文'], ['projects','Projects','项目']
+];
+---
+<!doctype html>
+<html lang="en" data-theme="daily">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={`Academic website of ${profile.name}, ${profile.title}. Computer vision, image enhancement and efficient AI.`} />
+    <meta name="author" content="Xuecheng Bai" />
+    <meta name="theme-color" content="#f9fafb" />
+    <title>Xuecheng Bai — Computer Vision & Research</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      try { const lang = localStorage.getItem('xb-language'); const theme = localStorage.getItem('xb-theme'); if (lang === 'zh' || lang === 'en') document.documentElement.lang = lang; if (theme === 'winter') document.documentElement.dataset.theme = theme; } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <canvas id="scene-background" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#about"><Bilingual en="Skip to content" zh="跳至内容" /></a>
+    <header class="home-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Xuecheng Bai home">
+          <img src="/photo.png" width="38" height="38" alt="" fetchpriority="high" />
+          <span><Bilingual en="Xuecheng Bai" zh="白雪城" /></span>
+        </a>
+        <nav class="section-nav" aria-label="Sections">
+          {nav.map(([id, en, zh]) => <a href={`#${id}`}><Bilingual en={en} zh={zh} /></a>)}
+        </nav>
+        <div class="header-tools">
+          <button id="theme-switch" type="button" aria-pressed="false" title="Toggle neon theme"><span id="theme-icon">✦</span><span id="theme-label">neon</span></button>
+          <div class="language-switch" role="group" aria-label="Language / 语言"><button data-language="en" type="button" aria-pressed="true">EN</button><span>/</span><button data-language="zh" type="button" aria-pressed="false">中文</button></div>
+        </div>
+      </div>
+    </header>
+    <main class="home-container"><slot /></main>
+    <footer class="home-footer"><span>© {new Date().getFullYear()} Xuecheng Bai</span><span><Bilingual en="Designed for curiosity · Built with Astro" zh="保持好奇 · 使用 Astro 构建" /></span><a href="#top"><Bilingual en="Back to top ↑" zh="回到顶部 ↑" /></a></footer>
+    <script>import '../scripts/home.js';</script>
+  </body>
+</html>

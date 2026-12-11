@@ -198,3 +198,4 @@ code { padding: 2px 5px; background: var(--wash); font-size: .92em; }
   .profile-portrait { width: 108px; height: 136px; flex-basis: 108px; }
   .home-section h2 { font-size: 22px; }
 }
+.detail-home-link { display: inline-block; margin: 20px 0 0; font-size: 14px; }

@@ -1,7 +1,7 @@
 ---
 import { profile } from '../data/site.js';
 const { items } = Astro.props;
-const isProfileAuthor = (author) => author === profile.name || author === '白雪城';
+const isProfileAuthor = (author) => author === profile.name || author === 'Xuecheng Bai' || author === '白雪城';
 ---
 <div class="publication-list">
   {items.map((paper) => (

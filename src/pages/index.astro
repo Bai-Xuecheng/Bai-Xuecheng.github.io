@@ -1,65 +1,83 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PublicationList from '../components/PublicationList.astro';
-import { profile, researchInterests, news, publications, academicService } from '../data/site.js';
-
+import HomeLayout from '../layouts/HomeLayout.astro';
+import Bilingual from '../components/Bilingual.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import VisionStudio from '../components/VisionStudio.astro';
+import { profile, researchInterests, researchAreas, news, publications, academicService, education } from '../data/site.js';
+import { homeCopy } from '../data/home.js';
+const projects = publications.filter(paper => paper.links.some(link => link.label === 'Code')).map(paper => ({
+  name: paper.title.split(':')[0], url: paper.links.find(link => link.label === 'Code').href,
+  description: paper.title.split(':')[1]?.trim() || paper.title,
+}));
+const projectZh = ['保留物体边缘的低光图像增强', '面向小目标检测的多尺度全局细节特征融合策略', '面向无人机小目标检测的协同多骨干与跨尺度视觉'];
 const academicServiceGroups = academicService.reduce((groups, item) => {
-  let group = groups.find((entry) => entry.role === item.role);
-  if (!group) {
-    group = { role: item.role, items: [] };
-    groups.push(group);
-  }
-  group.items.push(item);
-  return groups;
+  let group = groups.find(entry => entry.role === item.role);
+  if (!group) { group = { role: item.role, items: [] }; groups.push(group); }
+  group.items.push(item); return groups;
 }, []);
+const groupedService = academicServiceGroups.map(group => ({...group, items: group.items.reduce((list, item) => {
+  const existing = list.find(entry => entry.organization === item.organization);
+  if (existing) existing.years.push(item.period); else list.push({...item, years: [item.period]}); return list;
+}, [])}));
+const socialLinks = [
+  { label: 'GitHub', icon: 'github', url: profile.links.github },
+  { label: 'Google Scholar', icon: 'scholar', url: profile.links.googleScholar },
+  { label: 'ORCID', icon: 'orcid', url: profile.links.orcid },
+  { label: 'Email', icon: 'email', url: profile.links.email },
+];
 ---
-<BaseLayout title={profile.name} description={`Academic website of ${profile.name}, Algorithm Engineer at ${profile.affiliation} in ${profile.location}.`}>
-  <div class="home-title"><h1>{profile.name}</h1></div>
-
-  <section class="profile-intro" aria-label="Profile">
-    <img class="profile-portrait" src="/photo.png" alt={`Portrait of ${profile.name}`} width="124" height="160" fetchpriority="high" />
-    <div class="profile-details">
-      <p><strong>{profile.title}</strong><br />{profile.affiliation}<br />{profile.location}</p>
-      <p>E-mail: <a href={profile.links.email}>{profile.email}</a></p>
-      <p class="profile-links"><a href={profile.links.googleScholar} target="_blank" rel="noreferrer">Google Scholar</a> · <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a> · <a href={profile.links.orcid} target="_blank" rel="noreferrer">ORCID</a></p>
-    </div>
-  </section>
-
-  <section class="home-section" id="about">
-    <h2>About me</h2>
-    <p>{profile.bio}</p>
-    <p>My research interests include {researchInterests.join(', ')}. I am particularly interested in bringing vision-language capabilities to resource-constrained devices.</p>
-  </section>
-
-  <section class="home-section" id="news">
-    <h2>News</h2>
-    <ul class="simple-news">
-      {news.map((item) => <li><span class="news-date">{item.date}:</span> {item.text} <a href={item.href} target="_blank" rel="noreferrer">[link]</a></li>)}
-    </ul>
-  </section>
-
-  <section class="home-section" id="publications">
-    <h2>Recent publications</h2>
-    <PublicationList items={publications} />
-  </section>
-
-  <section class="home-section academic-service" id="academic-service">
-    <h2>Academic service</h2>
-    {academicServiceGroups.length > 0 ? (
-      academicServiceGroups.map((group) => (
-        <div class="academic-service-group">
-          <h3>{group.role}</h3>
-          <ul>
-            {group.items.map((item) => (
-              <li>
-                {item.url ? <a href={item.url} target="_blank" rel="noreferrer">{item.organization}</a> : item.organization}{item.period && <> {item.period}</>}
-              </li>
-            ))}
-          </ul>
+<HomeLayout>
+  <VisionStudio />
+  <div class="academic-grid">
+    <aside class="profile-rail">
+      <div class="profile-sticky">
+        <div class="profile-identity">
+          <h2><Bilingual en="Xuecheng Bai" zh="白雪城" /></h2>
+          <p class="profile-role"><Bilingual en="Algorithm Engineer" zh="算法工程师" /></p>
         </div>
-      ))
-    ) : (
-      <p class="academic-service-empty">Academic service information will be added here.</p>
-    )}
-  </section>
-</BaseLayout>
+        <p class="profile-affiliation"><Bilingual en={profile.affiliation} zh={homeCopy.affiliationZh} /></p>
+        <p class="profile-location"><span aria-hidden="true">⌖</span> <Bilingual en={profile.location} zh="中国 · 深圳" /></p>
+        <p class="profile-summary"><Bilingual en="Computer vision · Image enhancement · Efficient visual representation." zh="计算机视觉 · 图像增强 · 高效视觉表征。" /></p>
+        <div class="social-row" aria-label="Research profiles">{socialLinks.map(link => <a href={link.url} target={link.icon === 'email' ? undefined : '_blank'} rel="noreferrer" aria-label={link.label} title={link.label}><SocialIcon name={link.icon} /></a>)}</div>
+      </div>
+    </aside>
+    <div class="academic-content">
+      <section class="academic-section" id="about">
+        <div class="number-heading"><span>01.</span><h2><Bilingual en="About Me" zh="关于我" /></h2><i></i></div>
+        <p><Bilingual en={profile.bio} zh={homeCopy.bioZh} /></p>
+        <p><Bilingual en="My interests lie in computer vision, multi-scale representation, image enhancement and bringing vision-language capabilities to resource-constrained devices." zh="我关注计算机视觉、多尺度特征表征、图像增强，以及将视觉语言能力部署到资源受限设备。" /></p>
+        <div class="interest-chips">{researchInterests.map((interest, i) => <span><Bilingual en={interest} zh={homeCopy.interestsZh[i]} /></span>)}</div>
+        <h3 class="subheading"><Bilingual en="News" zh="最新动态" /></h3>
+        <ul class="news-feed">{news.map((item, i) => ({...item, zh: homeCopy.newsZh[i]})).sort((a,b)=>new Date(b.date).getTime()-new Date(a.date).getTime()).map(item => <li><time>{item.date}</time><span><Bilingual en={item.text} zh={item.zh} /> <a href={item.href} target="_blank" rel="noreferrer">↗</a></span></li>)}</ul>
+      </section>
+      <section class="academic-section" id="research">
+        <div class="number-heading"><span>02.</span><h2><Bilingual en="Research" zh="研究方向" /></h2><i></i></div>
+        <div class="research-cards">{researchAreas.map((area, i) => <article><span class="mono research-no">RQ{area.number} · {area.work}</span><h3><Bilingual en={area.title} zh={homeCopy.researchZh[i].title} /></h3><p><Bilingual en={area.description} zh={homeCopy.researchZh[i].description} /></p></article>)}</div>
+
+      </section>
+      <section class="academic-section" id="experience">
+        <div class="number-heading"><span>03.</span><h2><Bilingual en="Experience" zh="教育与工作经历" /></h2><i></i></div>
+        <div class="experience-timeline">
+          <article><time><Bilingual en="Apr 2026 — Present" zh="2026.04 — 至今" /></time><h3><Bilingual en="Algorithm Engineer" zh="算法工程师" /></h3><p><Bilingual en={profile.affiliation} zh={homeCopy.affiliationZh} /></p><p class="muted"><Bilingual en="Computer vision algorithms for practical applications." zh="面向实际应用的计算机视觉算法。" /></p></article>
+          {education.map(item => <article><time><Bilingual en={item.period} zh="2026 年 3 月毕业" /></time><h3><Bilingual en={item.degree} zh="硕士研究生" /></h3><p><Bilingual en={item.institution} zh="沈阳理工大学" /></p></article>)}
+        </div>
+        <h3 class="subheading"><Bilingual en="Academic Service" zh="学术服务" /></h3>
+        {groupedService.map(group => <div class="service-group"><h4><Bilingual en={group.role} zh={group.role === 'Reviewer' ? '审稿人' : '程序委员会委员'} /></h4><ul>{group.items.map(item => <li><span>{item.organization}</span><small>{item.years.join(' · ')}</small></li>)}</ul></div>)}
+      </section>
+      <section class="academic-section" id="publications">
+        <div class="number-heading"><span>04.</span><h2><Bilingual en="Publications" zh="论文发表" /></h2><i></i></div>
+        <p class="section-description"><Bilingual en="Selected papers and preprints. * indicates equal contribution." zh="代表性论文与预印本。* 表示共同贡献。" /></p>
+        <div class="paper-list">{publications.map(paper => <article class="paper-card">
+          <a class="paper-cover" href={paper.links[0].href} target="_blank" rel="noreferrer" aria-label={`Open ${paper.title}`}><img src={paper.image} alt={`First page of ${paper.title}`} width="116" height="145" loading="lazy" /></a>
+          <div class="paper-info"><div class="paper-meta"><span>{paper.year}</span><span><Bilingual en={paper.type} zh={paper.type === 'Preprint' ? '预印本' : paper.type === 'Journal Article' ? '期刊论文' : '会议论文'} /></span></div><h3>{paper.title}</h3><p class="paper-authors">{paper.authors.map((author, i) => <>{author === 'Xuecheng Bai' || author === '白雪城' ? <strong>{author}{paper.equalContributors?.includes(author) ? '*' : ''}</strong> : <>{author}{paper.equalContributors?.includes(author) ? '*' : ''}</>}{i < paper.authors.length - 1 ? ', ' : ''}</>)}</p><p class="paper-venue">{paper.venue}</p><div class="paper-links">{paper.links.map(link => <a href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div>{paper.abstract && <details><summary><Bilingual en="Abstract" zh="摘要（原文）" /></summary><p>{paper.abstract}</p></details>}</div>
+        </article>)}</div>
+
+      </section>
+      <section class="academic-section" id="projects">
+        <div class="number-heading"><span>05.</span><h2><Bilingual en="Projects" zh="开源项目" /></h2><i></i></div>
+        <div class="project-cards">{projects.map((project, i) => <a class="project-card" href={project.url} target="_blank" rel="noreferrer" data-repo={project.url.replace('https://github.com/','')}><div class="project-top"><span class="project-terminal">&gt;_</span><span class="repo-stars" data-stars title="GitHub stars">GitHub ↗</span></div><h3>{project.name}</h3><p><Bilingual en={project.description} zh={projectZh[i]} /></p></a>)}</div>
+
+      </section>
+    </div>
+  </div>
+</HomeLayout>
