@@ -18,6 +18,7 @@ import { education } from '../data/site.js';
           <div>
             <h2>{item.degree}</h2>
             <p class="timeline-institution">{item.institution}</p>
+            {item.college && <p>{item.college} · {item.major}</p>}
             {item.detail && <p>{item.detail}</p>}
             {item.supervisor && <p>Supervisor: {item.supervisor}</p>}
             {item.thesis && <p class="thesis-title">Thesis: <em>{item.thesis}</em></p>}

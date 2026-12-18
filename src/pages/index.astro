@@ -58,8 +58,30 @@ const socialLinks = [
       <section class="academic-section" id="experience">
         <div class="number-heading"><span>03.</span><h2><Bilingual en="Experience" zh="教育与工作经历" /></h2><i></i></div>
         <div class="experience-timeline">
-          <article><time><Bilingual en="Apr 2026 — Present" zh="2026.04 — 至今" /></time><h3><Bilingual en="Algorithm Engineer" zh="算法工程师" /></h3><p><Bilingual en={profile.affiliation} zh={homeCopy.affiliationZh} /></p><p class="muted"><Bilingual en="Computer vision algorithms for practical applications." zh="面向实际应用的计算机视觉算法。" /></p></article>
-          {education.map(item => <article><time><Bilingual en={item.period} zh="2026 年 3 月毕业" /></time><h3><Bilingual en={item.degree} zh="硕士研究生" /></h3><p><Bilingual en={item.institution} zh="沈阳理工大学" /></p></article>)}
+          <article class="experience-item current">
+            <div class="experience-node" aria-hidden="true"></div>
+            <div class="experience-body">
+              <img class="experience-brand" src="/ATCT-Logo-cropped.png" alt="Aviation Control Technology logo" />
+              <div class="experience-copy">
+                <time><Bilingual en="Apr 2026 — Present" zh="2026.04 — 至今" /></time>
+                <h3><Bilingual en="Algorithm Engineer" zh="算法工程师" /></h3>
+                <p class="experience-organization"><Bilingual en={profile.affiliation} zh={homeCopy.affiliationZh} /></p>
+                <p class="experience-department"><Bilingual en="Product R&D Center · R&D Dept" zh="产品研发中心 · R&D Dept" /></p>
+              </div>
+            </div>
+          </article>
+          {education.map(item => <article class="experience-item education">
+            <div class="experience-node" aria-hidden="true"></div>
+            <div class="experience-body">
+              <img class="experience-brand" src="/SYLU-Logo-cropped.png" alt="Shenyang Ligong University logo" />
+              <div class="experience-copy">
+                <time><Bilingual en={item.period} zh="2023 年 9 月 — 2026 年 3 月" /></time>
+                <h3><Bilingual en={item.degree} zh="硕士研究生" /></h3>
+                <p class="experience-organization"><Bilingual en={item.institution} zh="沈阳理工大学" /></p>
+                <p class="experience-department"><Bilingual en={`${item.college} · ${item.major}`} zh="自动化与电气工程学院 · 电子信息" /></p>
+              </div>
+            </div>
+          </article>)}
         </div>
         <h3 class="subheading"><Bilingual en="Academic Service" zh="学术服务" /></h3>
         {groupedService.map(group => <div class="service-group"><h4><Bilingual en={group.role} zh={group.role === 'Reviewer' ? '审稿人' : '程序委员会委员'} /></h4><ul>{group.items.map(item => <li><span>{item.organization}</span><small>{item.years.join(' · ')}</small></li>)}</ul></div>)}

@@ -179,6 +179,8 @@ export const education = [
   {
     degree: 'Master’s Degree',
     institution: 'Shenyang Ligong University',
-    period: 'Graduated March 2026',
+    period: 'Sep 2023 — Mar 2026',
+    college: 'School of Automation and Electrical Engineering',
+    major: 'Electronic Information',
   },
 ];

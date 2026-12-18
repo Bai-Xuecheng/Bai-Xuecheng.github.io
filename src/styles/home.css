@@ -78,3 +78,16 @@ a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-strong);te
 .profile-identity{column-gap:24px}.profile-identity .profile-role{font-style:normal;font-weight:550}html[lang=en] .profile-identity{column-gap:18px}@media(max-width:850px){.profile-identity,html[lang=en] .profile-identity{column-gap:16px}}
 /* Subtle cyber particle layer; text and links stay in front of the canvas. */
 #scene-background{opacity:1;pointer-events:none}
+/* Experience follows a compact resume timeline with explicit nodes and metadata. */
+.experience-timeline{position:relative;border-left:1px solid var(--line);margin:0 0 0 6px;padding:2px 0 4px 25px}.experience-item{position:relative;padding:0 0 29px}.experience-item:last-child{padding-bottom:0}.experience-node{position:absolute;left:-32px;top:4px;width:14px;height:14px;border:2px solid var(--accent);border-radius:50%;background:var(--paper);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 8%,transparent)}.experience-item.current .experience-node{background:var(--accent)}.experience-body time{display:block;margin:0 0 7px;color:var(--accent);font:650 11px/1.25 var(--mono);letter-spacing:.01em}.experience-body h3{margin:0 0 4px;color:var(--ink);font:650 20px/1.25 var(--serif)}.experience-organization{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.experience-detail{margin:2px 0 0;color:var(--faint);font-size:13px;line-height:1.5}.experience-item.education{padding-top:3px}.experience-item.education .experience-node{top:7px}.experience-item.education .experience-body h3{font-size:19px}.experience-item.education .experience-organization{color:var(--muted)}
+@media(max-width:560px){.experience-timeline{margin-left:5px;padding-left:23px}.experience-node{left:-30px}.experience-body h3{font-size:19px}.experience-body time{font-size:10px}.experience-organization,.experience-detail{font-size:12px}}
+/* Employer and university marks sit beside each timeline entry. */
+@media(max-width:560px){.experience-body{gap:9px}.experience-brand{width:36px;height:36px;flex-basis:36px}.experience-department{font-size:11px}}
+
+/* Logo frames are fixed so large source images remain compact in the timeline. */
+.experience-body{display:flex;align-items:flex-start;gap:13px}.experience-brand{display:block;width:43px;height:43px;flex:0 0 43px;object-fit:contain;object-position:center;padding:3px;border:1px solid var(--line);border-radius:5px;background:#fff}.experience-copy{min-width:0;flex:1}.experience-item.education .experience-brand{border-radius:50%;padding:4px}.experience-department{margin:2px 0 0;color:var(--muted);font-size:12px;line-height:1.5}.experience-detail{display:none}
+@media(max-width:560px){.experience-body{gap:9px}.experience-brand{width:36px;height:36px;flex-basis:36px}.experience-department{font-size:11px}}
+
+/* Larger shared logo frames for the two original raster assets. */
+.experience-brand{width:64px;height:64px;flex-basis:64px;padding:3px;object-fit:contain;object-position:center}.experience-item.education .experience-brand{padding:4px}.experience-copy{padding-top:1px}
+@media(max-width:560px){.experience-brand{width:56px;height:56px;flex-basis:56px}.experience-item.education .experience-brand{padding:3px}}
