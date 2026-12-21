@@ -89,5 +89,6 @@ a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-strong);te
 @media(max-width:560px){.experience-body{gap:9px}.experience-brand{width:36px;height:36px;flex-basis:36px}.experience-department{font-size:11px}}
 
 /* Larger shared logo frames for the two original raster assets. */
-.experience-brand{width:64px;height:64px;flex-basis:64px;padding:3px;object-fit:contain;object-position:center}.experience-item.education .experience-brand{padding:4px}.experience-copy{padding-top:1px}
-@media(max-width:560px){.experience-brand{width:56px;height:56px;flex-basis:56px}.experience-item.education .experience-brand{padding:3px}}
+.experience-brand{width:64px;height:64px;flex-basis:64px;padding:3px;object-fit:contain;object-position:center}.experience-item.current .experience-brand{height:40px;margin-top:12px}.experience-item.education .experience-brand{padding:4px}.experience-copy{padding-top:1px}
+@media(max-width:560px){.experience-brand{width:56px;height:56px;flex-basis:56px}.experience-item.current .experience-brand{height:36px;margin-top:10px}.experience-item.education .experience-brand{padding:3px}}
+

@@ -61,7 +61,7 @@ const socialLinks = [
           <article class="experience-item current">
             <div class="experience-node" aria-hidden="true"></div>
             <div class="experience-body">
-              <img class="experience-brand" src="/ATCT-Logo-cropped.png" alt="Aviation Control Technology logo" />
+              <img class="experience-brand" src="/ATCT-Logo-cropped.png" width="64" height="40" alt="Aviation Control Technology logo" fetchpriority="high" decoding="async" />
               <div class="experience-copy">
                 <time><Bilingual en="Apr 2026 — Present" zh="2026.04 — 至今" /></time>
                 <h3><Bilingual en="Algorithm Engineer" zh="算法工程师" /></h3>
@@ -73,7 +73,7 @@ const socialLinks = [
           {education.map(item => <article class="experience-item education">
             <div class="experience-node" aria-hidden="true"></div>
             <div class="experience-body">
-              <img class="experience-brand" src="/SYLU-Logo-cropped.png" alt="Shenyang Ligong University logo" />
+              <img class="experience-brand" src="/SYLU-Logo-256.png" width="64" height="64" alt="Shenyang Ligong University logo" decoding="async" />
               <div class="experience-copy">
                 <time><Bilingual en={item.period} zh="2023 年 9 月 — 2026 年 3 月" /></time>
                 <h3><Bilingual en={item.degree} zh="硕士研究生" /></h3>
@@ -103,3 +103,4 @@ const socialLinks = [
     </div>
   </div>
 </HomeLayout>
+
